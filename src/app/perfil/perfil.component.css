@@ -1,0 +1,253 @@
+/* ── Page ────────────────────────────────────────────────── */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .4s ease, transform .4s ease;
+}
+
+.page--visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Navbar ──────────────────────────────────────────────── */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 64px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand__icon {
+  font-size: 22px;
+  color: var(--accent);
+}
+
+.brand__name {
+  font-family: var(--font-head);
+  font-size: 22px;
+  color: var(--text);
+}
+
+.btn-sair {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.btn-sair:hover {
+  color: var(--error);
+  border-color: var(--error);
+  background: rgba(224,112,112,.06);
+}
+
+.btn-sair__icon { font-size: 15px; }
+
+/* ── Main ────────────────────────────────────────────────── */
+.main {
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 52px 24px 80px;
+}
+
+/* ── Welcome Card ────────────────────────────────────────── */
+.welcome-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+
+.welcome-card__glow {
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(232,201,125,.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%);
+  color: #0c0f14;
+  font-family: var(--font-head);
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: .02em;
+  box-shadow: 0 0 0 4px rgba(232,201,125,.2);
+}
+
+.welcome-card__body { flex: 1; }
+
+.welcome-card__label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.welcome-card__email {
+  font-family: var(--font-head);
+  font-size: 26px;
+  color: var(--text);
+  word-break: break-all;
+  margin-bottom: 6px;
+}
+
+.welcome-card__meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.welcome-card__meta strong { color: var(--accent); }
+
+.welcome-card__badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--success);
+  background: rgba(110,201,154,.1);
+  border: 1px solid rgba(110,201,154,.2);
+  border-radius: 99px;
+  padding: 6px 14px;
+  flex-shrink: 0;
+}
+
+.badge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: .5; transform: scale(.85); }
+}
+
+/* ── Info Grid ───────────────────────────────────────────── */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.info-card:hover {
+  border-color: rgba(232,201,125,.3);
+  transform: translateY(-2px);
+}
+
+.info-card__icon {
+  font-size: 26px;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.info-card__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.info-card__desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.info-card__desc code {
+  background: rgba(232,201,125,.1);
+  color: var(--accent);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 12.5px;
+}
+
+/* ── Logout Full Button ──────────────────────────────────── */
+.btn-logout-full {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto;
+  background: transparent;
+  border: 1px solid rgba(224,112,112,.3);
+  border-radius: 10px;
+  color: var(--error);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 12px 28px;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.btn-logout-full:hover {
+  background: rgba(224,112,112,.08);
+  border-color: var(--error);
+  transform: translateY(-1px);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .navbar { padding: 0 20px; }
+  .main { padding: 32px 16px 60px; }
+  .welcome-card { flex-direction: column; align-items: flex-start; gap: 20px; padding: 28px 20px; }
+  .welcome-card__badge { align-self: flex-start; }
+  .welcome-card__email { font-size: 20px; }
+  .info-grid { grid-template-columns: 1fr; }
+}

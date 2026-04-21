@@ -1,0 +1,101 @@
+<div class="page">
+  <!-- Painel decorativo esquerdo -->
+  <aside class="panel">
+    <div class="panel__glow"></div>
+    <div class="panel__content">
+      <div class="brand">
+        <span class="brand__icon">◈</span>
+        <span class="brand__name">Nexus</span>
+      </div>
+      <blockquote class="panel__quote">
+        "O acesso correto abre<br>todas as portas."
+      </blockquote>
+      <ul class="panel__features">
+        <li><span class="check">✦</span> Autenticação segura</li>
+        <li><span class="check">✦</span> Sessão gerenciada</li>
+        <li><span class="check">✦</span> Rotas protegidas</li>
+      </ul>
+    </div>
+    <div class="panel__grid"></div>
+  </aside>
+
+  <!-- Formulário de Login -->
+  <main class="form-area">
+    <div class="card" [class.card--loading]="carregando">
+
+      <header class="card__header">
+        <h1 class="card__title">Entrar</h1>
+        <p class="card__sub">Acesse sua conta para continuar</p>
+      </header>
+
+      <!-- Dica de credenciais -->
+      <div class="hint">
+        <span class="hint__icon">💡</span>
+        <span><strong>admin&#64;exemplo.com</strong> &nbsp;/&nbsp; <strong>1234</strong></span>
+      </div>
+
+      <!-- Mensagem de erro -->
+      <div class="alert alert--error" *ngIf="erro" role="alert">
+        <span class="alert__icon">⚠</span>
+        {{ erro }}
+      </div>
+
+      <!-- Campo E-mail -->
+      <div class="field">
+        <label class="field__label" for="email">E-mail</label>
+        <div class="field__wrap">
+          <span class="field__icon">✉</span>
+          <input
+            id="email"
+            class="field__input"
+            type="email"
+            placeholder="seu@email.com"
+            [(ngModel)]="email"
+            autocomplete="username"
+            [disabled]="carregando"
+            (keyup.enter)="entrar()"
+          />
+        </div>
+      </div>
+
+      <!-- Campo Senha -->
+      <div class="field">
+        <label class="field__label" for="senha">Senha</label>
+        <div class="field__wrap">
+          <span class="field__icon">🔒</span>
+          <input
+            id="senha"
+            class="field__input"
+            [type]="mostrarSenha ? 'text' : 'password'"
+            placeholder="••••••••"
+            [(ngModel)]="senha"
+            autocomplete="current-password"
+            [disabled]="carregando"
+            (keyup.enter)="entrar()"
+          />
+          <button
+            type="button"
+            class="field__toggle"
+            (click)="mostrarSenha = !mostrarSenha"
+            [attr.aria-label]="mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'"
+          >
+            {{ mostrarSenha ? '🙈' : '👁' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Botão Entrar -->
+      <button
+        class="btn-primary"
+        (click)="entrar()"
+        [disabled]="carregando"
+      >
+        <span *ngIf="!carregando">Entrar →</span>
+        <span *ngIf="carregando" class="spinner">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </span>
+      </button>
+
+    </div>
+  </main>
+</div>

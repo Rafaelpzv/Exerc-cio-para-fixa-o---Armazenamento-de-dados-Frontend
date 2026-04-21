@@ -1,0 +1,52 @@
+/* ============================================
+   GLOBAL STYLES — Angular Login App
+   ============================================ */
+
+:root {
+  --bg:        #0c0f14;
+  --surface:   #13171f;
+  --border:    #1e2530;
+  --accent:    #e8c97d;
+  --accent-dim:#b89a4e;
+  --text:      #eaf0fb;
+  --muted:     #6b7a96;
+  --error:     #e07070;
+  --success:   #6ec99a;
+  --radius:    12px;
+  --shadow:    0 24px 64px rgba(0,0,0,.55);
+  --font-head: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --transition: 220ms cubic-bezier(.4,0,.2,1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }

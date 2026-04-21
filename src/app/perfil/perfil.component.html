@@ -1,0 +1,89 @@
+<div class="page" [class.page--visivel]="visivel">
+
+  <!-- Topo / Navbar -->
+  <nav class="navbar">
+    <div class="navbar__brand">
+      <span class="brand__icon">◈</span>
+      <span class="brand__name">Nexus</span>
+    </div>
+    <button class="btn-sair" (click)="sair()">
+      <span class="btn-sair__icon">⏻</span>
+      Sair
+    </button>
+  </nav>
+
+  <!-- Conteúdo principal -->
+  <main class="main">
+
+    <!-- Card de boas-vindas -->
+    <section class="welcome-card">
+      <div class="welcome-card__glow"></div>
+
+      <div class="avatar">{{ iniciais }}</div>
+
+      <div class="welcome-card__body">
+        <p class="welcome-card__label">Bem-vindo de volta</p>
+        <h1 class="welcome-card__email">{{ email }}</h1>
+        <p class="welcome-card__meta">
+          Sessão iniciada às <strong>{{ horaEntrada }}</strong>
+        </p>
+      </div>
+
+      <div class="welcome-card__badge">
+        <span class="badge__dot"></span>
+        Online
+      </div>
+    </section>
+
+    <!-- Grid de informações -->
+    <section class="info-grid">
+
+      <div class="info-card">
+        <div class="info-card__icon">🛡️</div>
+        <div>
+          <h3 class="info-card__title">Sessão Ativa</h3>
+          <p class="info-card__desc">
+            Seus dados estão armazenados na <code>sessionStorage</code> e serão removidos ao fechar o navegador.
+          </p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card__icon">🔑</div>
+        <div>
+          <h3 class="info-card__title">Rota Protegida</h3>
+          <p class="info-card__desc">
+            Esta página só é acessível através do <code>AuthGuard</code>, que valida a sessão antes de renderizar.
+          </p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card__icon">📧</div>
+        <div>
+          <h3 class="info-card__title">Identificador</h3>
+          <p class="info-card__desc">
+            Seu e-mail <code>{{ email }}</code> está presente tanto no parâmetro de rota quanto na sessionStorage.
+          </p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card__icon">🚪</div>
+        <div>
+          <h3 class="info-card__title">Logout Seguro</h3>
+          <p class="info-card__desc">
+            Ao clicar em "Sair", a sessão é removida e você é redirecionado automaticamente para o login.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Botão de logout secundário -->
+    <button class="btn-logout-full" (click)="sair()">
+      <span>⏻</span> Encerrar sessão
+    </button>
+
+  </main>
+</div>
